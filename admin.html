@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NetEase Coffee · 后台管理</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+<body class="admin-body">
+<div class="admin-layout">
+
+  <!-- 侧边栏 -->
+  <aside class="sidebar">
+    <div class="logo">
+      <div class="ico">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 8h13v6.5a5 5 0 0 1-5 5h-3a5 5 0 0 1-5-5z"/>
+          <path d="M17 9.5h1.4a2.8 2.8 0 0 1 0 5.6H17"/>
+          <path d="M7.5 4.6v1.6M10.5 4v2M13.5 4.6v1.6"/>
+        </svg>
+      </div>
+      <div><div class="name">NetEase Coffee</div><div class="sub">Admin Console</div></div>
+    </div>
+    <nav>
+      <a href="#" class="active" data-view="dashboard">
+        <span class="nav-ico">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>
+        </span>
+        <span class="txt">数据概览</span>
+      </a>
+      <a href="#" data-view="products">
+        <span class="nav-ico">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h13v6.5a5 5 0 0 1-5 5h-3a5 5 0 0 1-5-5z"/><path d="M17 9.5h1.4a2.8 2.8 0 0 1 0 5.6H17"/><path d="M7.5 4.6v1.6M10.5 4v2M13.5 4.6v1.6"/></svg>
+        </span>
+        <span class="txt">商品管理</span>
+      </a>
+      <a href="#" data-view="orders">
+        <span class="nav-ico">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18l-2.6-1.8L12.8 21l-2.6-1.8L7.6 21 6 19.8z"/><path d="M9.2 8.4h5.6M9.2 12.4h5.6"/></svg>
+        </span>
+        <span class="txt">订单管理</span>
+      </a>
+    </nav>
+    <div class="foot">
+      <a href="index.html">
+        <span class="nav-ico">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="6.4" y="2.6" width="11.2" height="18.8" rx="2.4"/><path d="M11 18.6h2"/></svg>
+        </span>
+        <span>返回用户端</span>
+      </a>
+    </div>
+  </aside>
+
+  <!-- 主区域 -->
+  <div class="main">
+    <!-- 数据概览 -->
+    <div id="view-dashboard">
+      <div class="main-header">
+        <div><h1>数据概览</h1><div class="sub">门店经营数据一览</div></div>
+      </div>
+      <div class="stat-grid" id="statGrid"></div>
+      <div class="dash-cols">
+        <div class="panel">
+          <div class="phead"><div class="title">最近订单</div></div>
+          <div class="pbody" id="recentOrders"></div>
+        </div>
+        <div class="panel">
+          <div class="phead"><div class="title">支付方式分布</div></div>
+          <div class="pbody" id="payStats"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 商品管理 -->
+    <div id="view-products" style="display:none">
+      <div class="main-header">
+        <div><h1>商品管理</h1><div class="sub">咖啡商品的增删改查与上下架</div></div>
+        <button class="btn btn-primary" id="addProductBtn">＋ 新增商品</button>
+      </div>
+      <div class="panel">
+        <div class="pbody" style="overflow-x:auto">
+          <table>
+            <thead><tr>
+              <th>商品</th><th>分类</th><th>价格</th><th>月售</th><th>热卖</th><th>状态</th><th style="width:220px">操作</th>
+            </tr></thead>
+            <tbody id="productTbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- 订单管理 -->
+    <div id="view-orders" style="display:none">
+      <div class="main-header">
+        <div><h1>订单管理</h1><div class="sub">查看订单并流转状态</div></div>
+      </div>
+      <div class="panel">
+        <div class="pbody" style="overflow-x:auto">
+          <table>
+            <thead><tr>
+              <th>订单号</th><th>商品明细</th><th>取餐</th><th>支付方式</th><th>支付状态</th><th>金额</th><th>下单时间</th><th>状态 / 操作</th>
+            </tr></thead>
+            <tbody id="orderTbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 商品编辑弹窗 -->
+<div class="modal" id="productModal">
+  <div class="modal-box">
+    <h3 id="productModalTitle">新增商品</h3>
+    <input type="hidden" id="pf_id">
+    <div class="form-group">
+      <label>商品名称 <span class="req">*</span></label>
+      <input class="form-control" id="pf_name" placeholder="如：经典拿铁">
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label>分类 <span class="req">*</span></label>
+        <select class="form-control" id="pf_category"></select>
+      </div>
+      <div class="form-group">
+        <label>价格（元）<span class="req">*</span></label>
+        <input class="form-control" id="pf_price" type="number" min="0" step="1" placeholder="22">
+      </div>
+    </div>
+    <div class="form-group">
+      <label>描述</label>
+      <input class="form-control" id="pf_desc" placeholder="一句话卖点">
+    </div>
+    <div class="form-group">
+      <label>杯型（决定商品缩略图）</label>
+      <div class="cup-grid" id="pf_cup_grid"></div>
+    </div>
+    <div class="form-group">
+      <label>主题色（缩略图光晕）</label>
+      <div class="color-grid" id="pf_color_grid"></div>
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label>是否热卖推荐</label>
+        <select class="form-control" id="pf_featured">
+          <option value="1">是</option>
+          <option value="0">否</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>是否上架</label>
+        <select class="form-control" id="pf_onShelf">
+          <option value="1">上架</option>
+          <option value="0">下架</option>
+        </select>
+      </div>
+    </div>
+    <div class="form-actions">
+      <button class="btn btn-ghost" id="pfCancel">取消</button>
+      <button class="btn btn-primary" id="pfSave">保存</button>
+    </div>
+  </div>
+</div>
+
+<script src="js/store.js"></script>
+<script src="js/art.js"></script>
+<script src="js/admin.js"></script>
+</body>
+</html>

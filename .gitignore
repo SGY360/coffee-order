@@ -1,0 +1,21 @@
+# 依赖
+node_modules/
+package-lock.json
+
+# 编辑器 / 系统
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# 本地临时文件
+*.log
+*.tmp
+_smoke.js
+
+# 本地生成物（二维码内嵌了内网 IP，不适合入库）
+qrcode_user.png
+shots/
+
+# WorkBuddy 项目数据（含工作日志与记忆）
+.workbuddy/

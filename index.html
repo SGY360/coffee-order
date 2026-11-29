@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#0d0c0b">
+  <title>NetEase Coffee · 精品咖啡点单</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/user.css">
+</head>
+<body>
+<div class="user-app">
+
+  <!-- ================= 首页 ================= -->
+  <section class="page active" id="page-home">
+    <div class="topbar">
+      <div class="brand-row">
+        <div class="logo">
+          <div class="logo-ico">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 8h13v6.5a5 5 0 0 1-5 5h-3a5 5 0 0 1-5-5z"/>
+              <path d="M17 9.5h1.4a2.8 2.8 0 0 1 0 5.6H17"/>
+              <path d="M7.5 4.6v1.6M10.5 4v2M13.5 4.6v1.6"/>
+            </svg>
+          </div>
+          <div>
+            <div class="name">NetEase Coffee</div>
+            <div class="sub">Specialty · Since 2026</div>
+          </div>
+        </div>
+        <div class="actions">
+          <a class="action-ico" href="admin.html" title="后台管理">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="3"/>
+              <path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.2 5.2l1.6 1.6M17.2 17.2l1.6 1.6M18.8 5.2l-1.6 1.6M6.8 17.2l-1.6 1.6"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- 轮播推荐位 -->
+    <div class="banner" id="banner">
+      <div class="slide slide-1 active"><div><h2>HAND DRIP</h2><p>每日现磨 · 单一产地精品豆</p></div></div>
+      <div class="slide slide-2"><div><h2>LATTE SERIES</h2><p>丝滑奶香 · 温润顺口</p></div></div>
+      <div class="slide slide-3"><div><h2>SEASONAL</h2><p>秋日限定 · 桂花特调上新</p></div></div>
+      <div class="dots"></div>
+    </div>
+
+    <!-- 推荐位 -->
+    <div class="section-head"><div class="title">人气推荐</div><a class="more" data-goto="menu">查看全部</a></div>
+    <div class="reco-scroll" id="recoScroll"></div>
+
+    <!-- 商品列表 -->
+    <div class="section-head"><div class="title">全部咖啡</div><a class="more" data-goto="menu">点单</a></div>
+    <div class="product-grid" id="homeProducts"></div>
+  </section>
+
+  <!-- ================= 点单页 ================= -->
+  <section class="page" id="page-menu">
+    <div class="sub-nav">
+      <span class="back" data-goto="home">‹</span>
+      <span class="title">点单</span>
+    </div>
+    <div class="menu-cat" id="menuCat"></div>
+    <div class="menu-list" id="menuList"></div>
+
+    <!-- 底部购物车栏 -->
+    <div class="cart-bar">
+      <div class="cart-bar-inner">
+        <div class="cart-icon" id="cartIconBtn">
+          <div class="ico">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M6 8h12l-1.1 11.2a2 2 0 0 1-2 1.8H9.1a2 2 0 0 1-2-1.8z"/>
+              <path d="M9 8V6.2a3 3 0 0 1 6 0V8"/>
+            </svg>
+          </div>
+          <div class="count" id="cartCount" style="display:none">0</div>
+        </div>
+        <div class="cart-info">
+          <div class="total" id="cartTotal">¥0.00</div>
+          <div class="hint">点击购物车查看明细</div>
+        </div>
+        <button class="cart-btn" id="checkoutBtn" disabled>去结算</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 确认订单页 ================= -->
+  <section class="page" id="page-order">
+    <div class="sub-nav">
+      <span class="back" data-goto="menu">‹</span>
+      <span class="title">确认订单</span>
+    </div>
+    <div class="order-form">
+      <div class="form-card">
+        <div class="fc-title">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18l-2.6-1.8L12.8 21l-2.6-1.8L7.6 21 6 19.8z"/><path d="M9.2 8.4h5.6M9.2 12.4h5.6"/></svg>
+          <span>订单明细</span>
+        </div>
+        <div id="orderItems"></div>
+      </div>
+      <div class="form-card">
+        <div class="fc-title">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5.6 8h12.8l-1.2 11.3a2 2 0 0 1-2 1.8H8.8a2 2 0 0 1-2-1.8z"/><path d="M9 8V6.2a3 3 0 0 1 6 0V8"/></svg>
+          <span>取餐方式</span>
+        </div>
+        <div class="pickup-options" id="pickupOptions"></div>
+      </div>
+      <div class="form-card">
+        <div class="fc-title">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5.4 3.6h9.2l4 4v12.8H5.4z"/><path d="M14.6 3.6v4h4"/><path d="M8.6 12.4h6.8M8.6 16h4.6"/></svg>
+          <span>备注</span>
+        </div>
+        <textarea class="note-input" id="noteInput" rows="3" placeholder="口味、甜度、打包等特殊需求…"></textarea>
+      </div>
+      <div class="form-card">
+        <div class="fc-title">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2.6" y="5.6" width="18.8" height="13" rx="2.6"/><path d="M2.6 10.2h18.8"/><path d="M16.4 14.4h2"/></svg>
+          <span>费用明细</span>
+        </div>
+        <div class="summary-row"><span>商品合计</span><span id="sumGoods">¥0.00</span></div>
+        <div class="summary-row"><span>配送/包装</span><span id="sumPack">¥0.00</span></div>
+        <div class="summary-row total"><span>应付金额</span><span class="amt" id="sumTotal">¥0.00</span></div>
+      </div>
+    </div>
+    <div class="order-submit">
+      <div class="total-wrap"><div class="label">合计</div><div class="amt" id="submitTotal">¥0.00</div></div>
+      <button class="btn btn-primary" id="submitOrderBtn">提交订单</button>
+    </div>
+  </section>
+
+  <!-- ================= 支付页 ================= -->
+  <section class="page" id="page-pay">
+    <div class="sub-nav">
+      <span class="back" data-goto="myorder">‹</span>
+      <span class="title">收银台</span>
+    </div>
+    <div class="pay-wrap">
+      <div class="pay-amount">
+        <div class="lbl">支付金额</div>
+        <div class="amt" id="payAmount">¥0.00</div>
+        <div class="countdown" id="payCountdown">请在 15:00 内完成支付</div>
+      </div>
+      <div class="pay-body">
+        <div class="pay-section-title">选择支付方式</div>
+        <div class="pay-methods" id="payMethods"></div>
+        <div class="pay-tip">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.8 19.4 6v5.6c0 4.4-3 8-7.4 9.6-4.4-1.6-7.4-5.2-7.4-9.6V6z"/><path d="M9 12.2l2.2 2.2 4-4.4"/></svg>
+          <span>支付安全由 NetEase Coffee 全程保障</span>
+        </div>
+      </div>
+    </div>
+    <div class="order-submit">
+      <div class="total-wrap"><div class="label">应付</div><div class="amt" id="paySubmitAmount">¥0.00</div></div>
+      <button class="btn btn-primary" id="payNowBtn">立即支付</button>
+    </div>
+  </section>
+
+  <!-- ================= 订单详情页 ================= -->
+  <section class="page" id="page-detail">
+    <div class="sub-nav">
+      <span class="back" data-goto="myorder">‹</span>
+      <span class="title">订单详情</span>
+    </div>
+    <div class="detail-wrap" id="detailWrap"></div>
+  </section>
+
+  <!-- ================= 我的订单页 ================= -->
+  <section class="page" id="page-myorder">
+    <div class="sub-nav">
+      <span class="back" data-goto="home">‹</span>
+      <span class="title">我的订单</span>
+    </div>
+    <div class="order-tabs" id="orderTabs"></div>
+    <div class="order-list" id="orderList"></div>
+  </section>
+
+  <!-- ================= 我的（钱包）页 ================= -->
+  <section class="page" id="page-mine">
+    <div class="topbar">
+      <div class="brand-row">
+        <div class="logo">
+          <div class="logo-ico">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="8.2" r="3.6"/>
+              <path d="M4.8 20.2a7.2 7.2 0 0 1 14.4 0"/>
+            </svg>
+          </div>
+          <div>
+            <div class="name" id="accName">咖啡爱好者</div>
+            <div class="sub" id="accPhone">138****8888</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="wallet-card">
+      <div class="wallet-top">
+        <span>ACCOUNT BALANCE</span>
+        <span class="wallet-label">我的钱包</span>
+      </div>
+      <div class="wallet-balance" id="walletBalance">¥0.00</div>
+      <div class="wallet-actions">
+        <button class="btn btn-sm wallet-btn" id="rechargeBtn">充值</button>
+        <a class="btn btn-sm wallet-btn" href="admin.html">后台管理</a>
+      </div>
+    </div>
+    <div class="section-head"><div class="title">交易记录</div></div>
+    <div class="txn-list" id="txnList"></div>
+  </section>
+
+  <!-- ================= 底部 TabBar ================= -->
+  <nav class="tabbar">
+    <div class="tab active" data-goto="home">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.6 12 4l8 6.6V20a1 1 0 0 1-1 1h-4.2v-6H9.2v6H5a1 1 0 0 1-1-1z"/></svg>
+      首页
+    </div>
+    <div class="tab" data-goto="menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h13v6.5a5 5 0 0 1-5 5h-3a5 5 0 0 1-5-5z"/><path d="M17 9.5h1.4a2.8 2.8 0 0 1 0 5.6H17"/><path d="M7.5 4.6v1.6M10.5 4v2M13.5 4.6v1.6"/></svg>
+      点单
+    </div>
+    <div class="tab" data-goto="myorder">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18l-2.6-1.8L12.8 21l-2.6-1.8L7.6 21 6 19.8z"/><path d="M9.2 8.4h5.6M9.2 12.4h5.6"/></svg>
+      订单
+    </div>
+    <div class="tab" data-goto="mine">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8.2" r="3.6"/><path d="M4.8 20.2a7.2 7.2 0 0 1 14.4 0"/></svg>
+      我的
+    </div>
+  </nav>
+</div>
+
+<!-- 规格选择弹层 -->
+<div class="modal-mask" id="specMask">
+  <div class="spec-sheet">
+    <div class="head">
+      <div class="thumb" id="specThumb"></div>
+      <div>
+        <div class="pname" id="specName">商品名</div>
+        <div class="pprice" id="specPrice">¥0.00</div>
+      </div>
+      <span class="close" id="specClose">✕</span>
+    </div>
+    <div class="spec-group">
+      <div class="label">杯型 <small id="cupHint"></small></div>
+      <div class="spec-options" id="specCup"></div>
+    </div>
+    <div class="spec-group">
+      <div class="label">冷热</div>
+      <div class="spec-options" id="specTemp"></div>
+    </div>
+    <div class="spec-group">
+      <div class="label">糖度</div>
+      <div class="spec-options" id="specSugar"></div>
+    </div>
+    <div class="spec-group">
+      <div class="label">数量</div>
+      <div class="stepper" id="specQty">
+        <button id="qtyMinus">−</button>
+        <span class="num" id="qtyNum">1</span>
+        <button id="qtyPlus">+</button>
+      </div>
+    </div>
+    <button class="confirm-btn" id="specConfirm">加入购物车 · ¥0.00</button>
+  </div>
+</div>
+
+<!-- 购物车明细弹层 -->
+<div class="modal-mask" id="cartMask">
+  <div class="spec-sheet cart-sheet">
+    <div class="title">购物车 <span class="clear" id="clearCart">清空</span></div>
+    <div class="cart-items" id="cartItems"></div>
+  </div>
+</div>
+
+<!-- 微信支付密码/授权弹层 -->
+<div class="modal-mask" id="wxPayMask">
+  <div class="wxpay-box">
+    <div class="wxpay-head">
+      <span class="wxpay-logo">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M9.1 3.9C5.4 3.9 2.4 6.4 2.4 9.5c0 1.7.9 3.2 2.4 4.2l-.6 2.1 2.3-1.2c.7.2 1.5.3 2.3.3h.5"/>
+          <path d="M6.6 7.9h.01M11.2 7.9h.01"/>
+          <path d="M21.6 15.1c0-2.6-2.5-4.7-5.6-4.7s-5.6 2.1-5.6 4.7 2.5 4.7 5.6 4.7c.7 0 1.3-.1 1.9-.3l2 1.1-.5-1.9c1.3-.9 2.2-2.1 2.2-3.6z"/>
+          <path d="M14.9 13.9h.01M18.1 13.9h.01"/>
+        </svg>
+      </span>
+      <div class="wxpay-title">微信支付</div>
+      <div class="wxpay-close" id="wxPayClose">✕</div>
+    </div>
+    <div class="wxpay-merchant">NetEase Coffee 点单</div>
+    <div class="wxpay-amt" id="wxPayAmt">¥0.00</div>
+    <div class="wxpay-pwd-label">请输入支付密码</div>
+    <div class="wxpay-dots" id="wxPayDots">
+      <i></i><i></i><i></i><i></i><i></i><i></i>
+    </div>
+    <div class="wxpay-keypad" id="wxPayKeypad"></div>
+    <div class="wxpay-hint">演示环境 · 任意输入 6 位密码即可完成支付</div>
+  </div>
+</div>
+
+<!-- 支付中遮罩 -->
+<div class="pay-loading" id="payLoading">
+  <div class="pay-loading-box">
+    <div class="spinner"></div>
+    <div class="pay-loading-text" id="payLoadingText">支付处理中…</div>
+  </div>
+</div>
+
+<!-- 支付结果弹层 -->
+<div class="modal-mask" id="payResultMask">
+  <div class="result-box">
+    <div class="result-ico" id="resultIco">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="8.4"/><path d="M8.2 12.3l2.6 2.6 5-5.4"/>
+      </svg>
+    </div>
+    <div class="result-title" id="resultTitle">支付成功</div>
+    <div class="result-desc" id="resultDesc">订单已进入制作队列</div>
+    <div class="result-actions">
+      <button class="btn btn-ghost" id="resultBack">返回</button>
+      <button class="btn btn-primary" id="resultDetail">查看订单</button>
+    </div>
+  </div>
+</div>
+
+<!-- 充值弹层 -->
+<div class="modal-mask" id="rechargeMask">
+  <div class="spec-sheet">
+    <div class="head" style="margin-bottom:14px">
+      <div class="thumb thumb-coin">
+        <span class="thumb-art">
+          <svg class="cup-art" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="8.4"/><path d="M12 8.2v7.6M8.2 12h7.6"/>
+          </svg>
+        </span>
+      </div>
+      <div>
+        <div class="pname">余额充值</div>
+        <div class="pdesc" style="font-size:12px;color:var(--text-sub)">当前余额 <span id="rechargeCur">¥0.00</span></div>
+      </div>
+      <span class="close" id="rechargeClose">✕</span>
+    </div>
+    <div class="recharge-grid" id="rechargeGrid"></div>
+    <button class="confirm-btn" id="rechargeConfirm">确认充值 · ¥50.00</button>
+  </div>
+</div>
+
+<script src="js/store.js"></script>
+<script src="js/art.js"></script>
+<script src="js/user.js"></script>
+</body>
+</html>
